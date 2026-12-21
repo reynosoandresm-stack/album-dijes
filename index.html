@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#FDE8EE">
+<link rel="icon" href="data:,">
+<title>Mi Álbum de Dijes</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Great+Vibes&family=Poppins:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+<!-- PORTADA -->
+<section id="portada" class="pantalla activa">
+  <div class="portada-caja">
+    <div class="medallones" id="medallones"></div>
+    <p class="mini">✦ ✦ ✦</p>
+    <h1>Buenas Amor,<br>bienvenida a tu album interactivo</h1>
+    <p class="sub" id="subPortada"></p>
+    <button id="btnAbrir" class="btn-grande">Abrir álbum</button>
+  </div>
+</section>
+
+<!-- ÁLBUM -->
+<section id="album" class="pantalla">
+  <header class="cab">
+    <button id="btnInicio" class="btn-chico" title="Volver al inicio">⌂ Inicio</button>
+    <div class="titulo">Mi Álbum de Dijes</div>
+    <button id="btnCuenta" class="btn-chico" hidden>☁ Iniciar sesión</button>
+    <div class="progreso">
+      <div class="progreso-txt" id="progresoTxt"></div>
+      <div class="barra"><div id="barraRell"></div></div>
+    </div>
+  </header>
+
+  <div class="herramientas">
+    <div class="buscador">
+      <span class="lupa">⌕</span>
+      <input id="buscar" type="text" placeholder="Buscar por nombre o número…" autocomplete="off">
+      <button id="limpiar" class="limpiar" title="Borrar búsqueda" hidden>✕</button>
+    </div>
+    <div class="chips">
+      <button id="chipTengo" class="chip">Lo tengo <b id="nTengo">0</b></button>
+      <button id="chipFalta" class="chip">No lo tengo <b id="nFalta">0</b></button>
+    </div>
+  </div>
+
+  <main class="escenario">
+    <button id="prev" class="flecha" aria-label="Página anterior">‹</button>
+    <div class="libro" id="libro">
+      <div class="pagina" id="pagIzq"></div>
+      <div class="pagina" id="pagDer"></div>
+      <div class="hoja" id="hoja"></div>
+    </div>
+    <button id="next" class="flecha" aria-label="Página siguiente">›</button>
+  </main>
+
+  <footer class="pie" id="pie"></footer>
+</section>
+
+<div id="toast" class="toast"></div>
+<div id="modal" class="modal" hidden>
+  <form id="formCuenta" class="modal-caja" autocomplete="on">
+    <h2>Tu cuenta</h2>
+    <p class="modal-sub">Ingresá para ver tu progreso en todos tus aparatos.</p>
+    <input id="cEmail" type="email" placeholder="Email" autocomplete="email" required>
+    <input id="cPass" type="password" placeholder="Contraseña (mín. 6 caracteres)" autocomplete="current-password" minlength="6" required>
+    <p id="cError" class="modal-error" hidden></p>
+    <div class="modal-botones">
+      <button type="submit" id="cEntrar" class="btn-grande chico">Ingresar</button>
+      <button type="button" id="cCrear" class="btn-chico">Crear cuenta</button>
+    </div>
+    <button type="button" id="cCerrar" class="modal-x" aria-label="Cerrar">✕</button>
+  </form>
+</div>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script src="config.js"></script>
+<script src="sync.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
